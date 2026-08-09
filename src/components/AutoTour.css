@@ -1,0 +1,141 @@
+.auto-tour-control {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(26, 26, 26, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(201, 169, 98, 0.3);
+  border-radius: 8px;
+  min-width: 180px;
+}
+
+.auto-tour-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auto-tour-progress-bar {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.auto-tour-progress-fill {
+  height: 100%;
+  background: #C9A962;
+  transition: width 0.1s linear;
+}
+
+.auto-tour-percentage {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(245, 240, 235, 0.7);
+  min-width: 32px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.auto-tour-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auto-tour-button {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #F5F0EB;
+  background: transparent;
+  border: 1px solid rgba(201, 169, 98, 0.5);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.auto-tour-button:hover {
+  background: rgba(201, 169, 98, 0.1);
+  border-color: #C9A962;
+}
+
+.auto-tour-button:focus-visible {
+  outline: 2px solid #C9A962;
+  outline-offset: 2px;
+}
+
+.auto-tour-speed {
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(245, 240, 235, 0.7);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  min-width: 36px;
+}
+
+.auto-tour-speed:hover {
+  color: #F5F0EB;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.auto-tour-restart {
+  padding: 8px;
+  color: rgba(245, 240, 235, 0.7);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auto-tour-restart:hover {
+  color: #F5F0EB;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .auto-tour-control {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    min-width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auto-tour-progress-fill {
+    transition: none;
+  }
+  
+  .auto-tour-button,
+  .auto-tour-speed,
+  .auto-tour-restart {
+    transition: none;
+  }
+}
